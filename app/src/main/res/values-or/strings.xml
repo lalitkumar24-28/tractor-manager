@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">ସ୍ମାର୍ଟ ଟ୍ରାକ୍ଟର ମ୍ୟାନେଜର</string>
+    <string name="owner_greeting">ଟ୍ରାକ୍ଟର ମାଲିକ ଡ୍ୟାସବୋର୍ଡ</string>
+    <string name="login_title">ମାଲିକ ଲଗଇନ୍</string>
+    <string name="enter_pin">ସୁରକ୍ଷା ପିନ୍ (PIN) ଦିଅନ୍ତୁ</string>
+    <string name="unlock">ଲଗଇନ୍</string>
+    <string name="forgot_pin">ପିନ୍ ଭୁଲିଗଲେ କି?</string>
+    <string name="change_pin">ପିନ୍ ବଦଳାନ୍ତୁ</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">ମୁଖ୍ୟ ପୃଷ୍ଠା</string>
+    <string name="nav_customers">ଗ୍ରାହକ</string>
+    <string name="nav_add_work">ନୂଆ କାମ</string>
+    <string name="nav_payments">ପେମେଣ୍ଟ</string>
+    <string name="nav_reports">ରିପୋର୍ଟ</string>
+    <string name="nav_settings">ସେଟିଂସ</string>
+
+    <!-- Dashboard -->
+    <string name="total_customers">ମୋଟ ଚାଷୀ</string>
+    <string name="total_jobs">ସମାପ୍ତ କାମ</string>
+    <string name="today_jobs">ଆଜିର କାମ</string>
+    <string name="total_hours">ମୋଟ ଘଣ୍ଟା</string>
+    <string name="total_earnings">ମୋଟ ଆୟ (ବିଲ୍)</string>
+    <string name="payments_received">ଆଦାୟ ଟଙ୍କା</string>
+    <string name="pending_payments">ବାକି ଟଙ୍କା</string>
+    <string name="total_expenses">ମୋଟ ଖର୍ଚ୍ଚ</string>
+    <string name="net_profit">ଶୁଦ୍ଧ ଲାଭ</string>
+    <string name="quick_actions">ଶୀଘ୍ର କାର୍ଯ୍ୟ</string>
+    <string name="pending_reminders">ବାକି ଟଙ୍କା ଚେତାବନୀ</string>
+    <string name="today_work">ଆଜିର ଟ୍ରାକ୍ଟର କାମ</string>
+
+    <!-- Customer Form -->
+    <string name="customer_name">ଚାଷୀଙ୍କ ସମ୍ପୂର୍ଣ୍ଣ ନାମ</string>
+    <string name="mobile_number">ମୋବାଇଲ୍ ନମ୍ବର</string>
+    <string name="village_name">ଗାଁ ନାମ</string>
+    <string name="address">ଠିକଣା</string>
+    <string name="field_location">ଜମିର ଅବସ୍ଥିତି</string>
+    <string name="notes">ଟିପ୍ପଣୀ</string>
+    <string name="save_customer">ଗ୍ରାହକ ସେଭ୍ କରନ୍ତୁ</string>
+    <string name="edit_customer">ଏଡିଟ୍ କରନ୍ତୁ</string>
+    <string name="delete_customer">ଡିଲିଟ୍ କରନ୍ତୁ</string>
+
+    <!-- Work Management -->
+    <string name="select_customer">ଚାଷୀ ଚୟନ କରନ୍ତୁ</string>
+    <string name="work_date">କାମ ତାରିଖ</string>
+    <string name="work_type">କାମ ପ୍ରକାର</string>
+    <string name="start_time">ଆରମ୍ଭ ସମୟ</string>
+    <string name="end_time">ଶେଷ ସମୟ</string>
+    <string name="working_duration">କାମ ଅବଧି (ଘଣ୍ଟା)</string>
+    <string name="work_description">କାମ ବିବରଣୀ</string>
+    <string name="agreed_amount">ଚୁକ୍ତି ମୂଲ୍ୟ (₹)</string>
+    <string name="additional_charges">ଅତିରିକ୍ତ ଖର୍ଚ୍ଚ (₹)</string>
+    <string name="discount">ରିହାତି (₹)</string>
+    <string name="final_amount">ମୋଟ ବିଲ୍ ଟଙ୍କା (₹)</string>
+    <string name="save_work">କାମ ସେଭ୍ କରନ୍ତୁ</string>
+
+    <!-- Payment -->
+    <string name="amount_received">ଆଦାୟ ଟଙ୍କା (₹)</string>
+    <string name="payment_date">ଆଦାୟ ତାରିଖ</string>
+    <string name="payment_method">ପେମେଣ୍ଟ ମାଧ୍ୟମ</string>
+    <string name="remaining_balance">ବାକି ଟଙ୍କା (₹)</string>
+    <string name="status_paid">ସମ୍ପୂର୍ଣ୍ଣ ପୈଠ</string>
+    <string name="status_partial">ଆଂଶିକ ପୈଠ</string>
+    <string name="status_pending">ବାକି ଅଛି</string>
+    <string name="generate_receipt">ରସିଦ୍ ପ୍ରସ୍ତୁତ କରନ୍ତୁ</string>
+    <string name="print_receipt">ରସିଦ୍ ପ୍ରିଣ୍ଟ୍ କରନ୍ତୁ</string>
+    <string name="share_whatsapp">ହ୍ୱାଟ୍ସଆପ୍ ରେ ପଠାନ୍ତୁ</string>
+
+    <!-- Expenses -->
+    <string name="diesel">ଡିଜେଲ</string>
+    <string name="engine_oil">ଇଞ୍ଜିନ୍ ଅଏଲ୍</string>
+    <string name="tractor_repair">ଟ୍ରାକ୍ଟର ମରାମତି</string>
+    <string name="maintenance">ରକ୍ଷଣାବେକ୍ଷଣ</string>
+    <string name="driver_charges">ଡ୍ରାଇଭର ଖର୍ଚ୍ଚ</string>
+    <string name="spare_parts">ସ୍ପେୟାର୍ ପାର୍ଟସ</string>
+    <string name="other_expenses">ଅନ୍ୟାନ୍ୟ ଖର୍ଚ୍ଚ</string>
+
+    <!-- General -->
+    <string name="cancel">ବାତିଲ</string>
+    <string name="save">ସେଭ୍ କରନ୍ତୁ</string>
+    <string name="delete">ଡିଲିଟ୍</string>
+    <string name="confirm">ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="search">ଖୋଜନ୍ତୁ…</string>
+    <string name="currency_symbol">₹</string>
+</resources>

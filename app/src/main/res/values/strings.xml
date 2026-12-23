@@ -1,0 +1,85 @@
+<resources>
+    <string name="app_name">Smart Tractor Manager</string>
+    <string name="owner_greeting">Tractor Owner Dashboard</string>
+    <string name="login_title">Owner Login</string>
+    <string name="enter_pin">Enter Security PIN</string>
+    <string name="unlock">Login</string>
+    <string name="forgot_pin">Forgot PIN?</string>
+    <string name="change_pin">Change PIN</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_customers">Customers</string>
+    <string name="nav_add_work">Add Work</string>
+    <string name="nav_payments">Payments</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="total_customers">Total Farmers</string>
+    <string name="total_jobs">Jobs Completed</string>
+    <string name="today_jobs">Today\'s Jobs</string>
+    <string name="total_hours">Total Hours</string>
+    <string name="total_earnings">Total Earnings</string>
+    <string name="payments_received">Payments Received</string>
+    <string name="pending_payments">Pending Payments</string>
+    <string name="total_expenses">Total Expenses</string>
+    <string name="net_profit">Net Profit</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="pending_reminders">Pending Payment Reminders</string>
+    <string name="today_work">Today\'s Tractor Work</string>
+
+    <!-- Customer Form -->
+    <string name="customer_name">Customer Full Name</string>
+    <string name="mobile_number">Mobile Number</string>
+    <string name="village_name">Village Name</string>
+    <string name="address">Address</string>
+    <string name="field_location">Field Location</string>
+    <string name="notes">Notes</string>
+    <string name="save_customer">Save Customer</string>
+    <string name="edit_customer">Edit Customer</string>
+    <string name="delete_customer">Delete Customer</string>
+
+    <!-- Work Management -->
+    <string name="select_customer">Select Customer</string>
+    <string name="work_date">Date of Work</string>
+    <string name="work_type">Type of Work</string>
+    <string name="start_time">Starting Time</string>
+    <string name="end_time">Ending Time</string>
+    <string name="working_duration">Working Duration (Hours)</string>
+    <string name="work_description">Work Description</string>
+    <string name="agreed_amount">Custom Agreed Charge (₹)</string>
+    <string name="additional_charges">Additional Charges (₹)</string>
+    <string name="discount">Discount (₹)</string>
+    <string name="final_amount">Final Amount (₹)</string>
+    <string name="save_work">Record Job</string>
+
+    <!-- Payment -->
+    <string name="amount_received">Amount Received (₹)</string>
+    <string name="payment_date">Payment Date</string>
+    <string name="payment_method">Payment Method</string>
+    <string name="remaining_balance">Remaining Balance (₹)</string>
+    <string name="status_paid">Paid</string>
+    <string name="status_partial">Partially Paid</string>
+    <string name="status_pending">Pending</string>
+    <string name="generate_receipt">Generate Receipt</string>
+    <string name="print_receipt">Print Receipt</string>
+    <string name="share_whatsapp">Share on WhatsApp</string>
+
+    <!-- Expenses -->
+    <string name="diesel">Diesel</string>
+    <string name="engine_oil">Engine Oil</string>
+    <string name="tractor_repair">Tractor Repair</string>
+    <string name="maintenance">Maintenance</string>
+    <string name="driver_charges">Driver Charges</string>
+    <string name="spare_parts">Spare Parts</string>
+    <string name="other_expenses">Other Expenses</string>
+
+    <!-- General -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="confirm">Confirm</string>
+    <string name="search">Search…</string>
+    <string name="currency_symbol">₹</string>
+</resources>
