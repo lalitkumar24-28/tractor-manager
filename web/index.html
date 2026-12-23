@@ -38,32 +38,96 @@
     <!-- Main Viewport -->
     <main class="app-viewport" id="appViewport">
 
-      <!-- Login / PIN Screen (Shown when locked) -->
-      <section id="screenLogin" class="screen">
-        <div style="text-align: center; margin-top: 40px; margin-bottom: 24px;">
-          <div style="font-size: 64px; margin-bottom: 10px;">🚜</div>
+      <!-- Login / Register / Forgot Password Screen -->
+      <section id="screenLogin" class="screen active">
+        <div style="text-align: center; margin-top: 32px; margin-bottom: 20px;">
+          <div style="font-size: 60px; margin-bottom: 8px;">🚜</div>
           <h2 style="font-size: 22px; color: var(--primary); font-weight: 700;" data-i18n="appName">Smart Tractor Manager</h2>
-          <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="ownerLoginSubtitle">Single Owner Agricultural Dashboard</p>
+          <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="ownerLoginSubtitle">Client Account & Tractor Dashboard</p>
         </div>
 
         <div class="card">
-          <h3 style="font-size: 16px; margin-bottom: 16px; text-align: center;" data-i18n="enterPin">Enter Owner Security PIN</h3>
-          <div class="form-group">
-            <input type="password" id="inputLoginPin" class="form-control" maxlength="6" placeholder="••••" style="font-size: 28px; text-align: center; letter-spacing: 12px; font-weight: bold;">
+          <!-- Auth Mode Tabs -->
+          <div id="authTabs" style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <button type="button" class="btn btn-primary btn-sm" id="tabLogin" style="flex: 1;">Login</button>
+            <button type="button" class="btn btn-outline btn-sm" id="tabRegister" style="flex: 1;">Register</button>
           </div>
-          <button class="btn btn-primary btn-block" id="btnLoginSubmit" style="margin-top: 10px;">
-            <i class="fa-solid fa-lock-open"></i> <span data-i18n="unlock">Login to Dashboard</span>
-          </button>
-          
-          <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 12px;">
-            <a href="javascript:void(0)" id="btnForgotPin" style="color: var(--primary); text-decoration: none;" data-i18n="forgotPin">Forgot PIN?</a>
-            <span style="color: var(--text-secondary);">(Default: 1234)</span>
-          </div>
+
+          <!-- Login Form -->
+          <form id="formLogin" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="loginMobile">Mobile Number</label>
+              <input type="tel" id="loginMobile" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">PIN</label>
+              <input type="password" id="loginPassword" class="form-control" inputmode="numeric" maxlength="6" placeholder="Enter your PIN" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btnLoginSubmit" style="margin-top: 10px;">
+              <i class="fa-solid fa-right-to-bracket"></i> <span>Login</span>
+            </button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 12px;">
+              <a href="javascript:void(0)" id="btnForgotPin" style="color: var(--primary); text-decoration: none; font-weight: 600;">Forgot PIN?</a>
+              <span style="color: var(--text-secondary);">Demo: 9876543210 / 1234</span>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="formRegister" style="display: none;" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="regName">Client Name</label>
+              <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regMobile">Mobile Number</label>
+              <input type="tel" id="regMobile" class="form-control" maxlength="10" placeholder="Enter 10-digit mobile number" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regTractorNo">Tractor Number</label>
+              <input type="text" id="regTractorNo" class="form-control" placeholder="e.g. OD-02-AT-5678" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">PIN (4-6 digits)</label>
+              <input type="password" id="regPassword" class="form-control" inputmode="numeric" maxlength="6" placeholder="Create 4-6 digit PIN" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btnRegisterSubmit" style="margin-top: 10px;">
+              <i class="fa-solid fa-user-plus"></i> <span>Create Account</span>
+            </button>
+          </form>
+
+          <!-- Forgot Password / OTP Form -->
+          <form id="formForgotOtp" style="display: none;" novalidate>
+            <h3 style="font-size: 15px; margin-bottom: 12px; text-align: center;">Reset PIN via OTP</h3>
+            <div class="form-group">
+              <label class="form-label" for="forgotMobile">Registered Mobile Number</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="tel" id="forgotMobile" class="form-control" maxlength="10" placeholder="10-digit mobile number" style="flex: 1;" required>
+                <button type="button" class="btn btn-outline btn-sm" id="btnSendOtp">Send OTP</button>
+              </div>
+            </div>
+            <div id="otpDemoBanner" style="display: none; background: #fff8e1; border: 1px solid #ffe082; color: #795548; font-size: 12px; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px;"></div>
+            <div id="otpVerifyFields" style="display: none;">
+              <div class="form-group">
+                <label class="form-label" for="forgotOtp">Enter OTP</label>
+                <input type="text" id="forgotOtp" class="form-control" maxlength="6" placeholder="6-digit OTP" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="forgotNewPassword">New PIN (4-6 digits)</label>
+                <input type="password" id="forgotNewPassword" class="form-control" inputmode="numeric" maxlength="6" placeholder="Enter new 4-6 digit PIN" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="btnResetPassword">
+                <i class="fa-solid fa-key"></i> <span>Verify OTP & Reset</span>
+              </button>
+            </div>
+            <div style="text-align: center; margin-top: 14px; font-size: 12px;">
+              <a href="javascript:void(0)" id="btnBackToLogin" style="color: var(--primary); text-decoration: none; font-weight: 600;">Back to Login</a>
+            </div>
+          </form>
         </div>
       </section>
 
       <!-- Dashboard Screen -->
-      <section id="screenHome" class="screen active">
+      <section id="screenHome" class="screen">
         <!-- Secondary Stats Strip -->
         <div style="display: flex; gap: 8px; margin-bottom: 16px;">
           <div style="flex:1; background: #e8f5e9; padding: 10px 12px; border-radius: 10px; text-align: center; border: 1px solid #c8e6c9;">
@@ -389,35 +453,8 @@
         </div>
       </section>
 
-      <!-- Settings & Profile Screen -->
+      <!-- Settings & Logout Screen -->
       <section id="screenSettings" class="screen">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title"><i class="fa-solid fa-user-gear"></i> <span data-i18n="ownerProfile">Tractor & Owner Details</span></span>
-          </div>
-          <form id="formOwnerProfile" novalidate>
-            <div class="form-group">
-              <label class="form-label" data-i18n="ownerName">Owner Name</label>
-              <input type="text" id="settingOwnerName" class="form-control" value="Lalit Kumar">
-            </div>
-            <div class="form-group">
-              <label class="form-label" data-i18n="mobileNumber">Mobile Number</label>
-              <input type="tel" id="settingOwnerPhone" class="form-control" value="9876543210">
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" data-i18n="tractorNo">Tractor Reg. No.</label>
-                <input type="text" id="settingTractorNo" class="form-control" value="OD-02-AT-5678">
-              </div>
-              <div class="form-group">
-                <label class="form-label" data-i18n="businessName">Farm / Business Name</label>
-                <input type="text" id="settingBusinessName" class="form-control" value="Lalit Agro Services">
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block" data-i18n="saveSettings">Save Profile</button>
-          </form>
-        </div>
-
         <!-- Security / PIN Management -->
         <div class="card">
           <div class="card-header">
@@ -427,38 +464,19 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" data-i18n="currentPin">Current PIN</label>
-                <input type="password" id="inputOldPin" class="form-control" maxlength="6">
+                <input type="password" id="inputOldPin" class="form-control" inputmode="numeric" maxlength="6">
               </div>
               <div class="form-group">
                 <label class="form-label" data-i18n="newPin">New 4-digit PIN</label>
-                <input type="password" id="inputNewPin" class="form-control" maxlength="6">
+                <input type="password" id="inputNewPin" class="form-control" inputmode="numeric" maxlength="6">
               </div>
             </div>
             <button type="submit" class="btn btn-outline btn-block" data-i18n="updatePin">Update PIN</button>
           </form>
         </div>
 
-        <!-- Data Backup & Restore -->
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title"><i class="fa-solid fa-database"></i> <span data-i18n="backupTitle">Offline Backup & Restore</span></span>
-          </div>
-          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;" data-i18n="backupDesc">
-            Save a backup file to your phone storage to secure your farmer balances, jobs, and payment receipts.
-          </p>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn btn-outline" id="btnExportBackup" style="flex: 1;">
-              <i class="fa-solid fa-cloud-arrow-down"></i> <span data-i18n="exportBackup">Backup Data</span>
-            </button>
-            <label class="btn btn-outline" style="flex: 1; cursor: pointer; text-align: center;">
-              <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="restoreBackup">Restore Data</span>
-              <input type="file" id="inputRestoreBackup" accept=".json" style="display: none;">
-            </label>
-          </div>
-        </div>
-
         <button class="btn btn-danger btn-block" id="btnLogout" style="margin-top: 10px;">
-          <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">Lock App / Logout</span>
+          <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">Logout</span>
         </button>
       </section>
 

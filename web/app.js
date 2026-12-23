@@ -599,31 +599,191 @@ function switchScreen(screenId) {
   }
 }
 
-// Authentication / PIN Lock
+// Authentication / Login, Register & OTP Reset
+function getUsers() {
+  try {
+    const stored = JSON.parse(localStorage.getItem("stm_users"));
+    if (Array.isArray(stored) && stored.length > 0) return stored;
+  } catch (e) {}
+  const owner = getOwner();
+  const initial = [{
+    name: owner.name || "Lalit Kumar",
+    phone: (owner.phone || "9876543210").trim(),
+    tractorNo: owner.tractorNo || "OD-02-AT-5678",
+    businessName: owner.businessName || "Lalit Agro Services",
+    password: owner.pin || "1234"
+  }];
+  localStorage.setItem("stm_users", JSON.stringify(initial));
+  return initial;
+}
+
+function saveUsers(users) {
+  localStorage.setItem("stm_users", JSON.stringify(users));
+}
+
 function setupAuth() {
-  // Direct access enabled by default for frictionless demo; user can lock anytime
-  document.getElementById("btnLoginSubmit").addEventListener("click", () => {
-    const entered = document.getElementById("inputLoginPin").value;
-    const owner = getOwner();
-    if (entered === (owner.pin || "1234")) {
+  const authTabs = document.getElementById("authTabs");
+  const tabLogin = document.getElementById("tabLogin");
+  const tabRegister = document.getElementById("tabRegister");
+  const formLogin = document.getElementById("formLogin");
+  const formRegister = document.getElementById("formRegister");
+  const formForgotOtp = document.getElementById("formForgotOtp");
+  const otpDemoBanner = document.getElementById("otpDemoBanner");
+  const otpVerifyFields = document.getElementById("otpVerifyFields");
+
+  let pendingOtp = null;
+  let pendingOtpPhone = null;
+
+  function showAuthView(view) {
+    formLogin.style.display = view === "login" ? "block" : "none";
+    formRegister.style.display = view === "register" ? "block" : "none";
+    formForgotOtp.style.display = view === "forgot" ? "block" : "none";
+    authTabs.style.display = view === "forgot" ? "none" : "flex";
+
+    tabLogin.className = view === "login" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+    tabRegister.className = view === "register" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+
+    if (view !== "forgot") {
+      pendingOtp = null;
+      pendingOtpPhone = null;
+      otpDemoBanner.style.display = "none";
+      otpVerifyFields.style.display = "none";
+    }
+  }
+
+  tabLogin.addEventListener("click", () => showAuthView("login"));
+  tabRegister.addEventListener("click", () => showAuthView("register"));
+  document.getElementById("btnForgotPin").addEventListener("click", () => showAuthView("forgot"));
+  document.getElementById("btnBackToLogin").addEventListener("click", () => showAuthView("login"));
+
+  // Login submit
+  formLogin.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const phone = document.getElementById("loginMobile").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+    const users = getUsers();
+    const user = users.find(u => u.phone === phone && u.password === password);
+
+    if (user) {
+      const owner = getOwner();
+      owner.name = user.name;
+      owner.phone = user.phone;
+      owner.tractorNo = user.tractorNo;
+      owner.businessName = user.businessName || owner.businessName || "Smart Tractor Services";
+      owner.pin = user.password;
+      saveOwner(owner);
+      applyTranslations();
+      formLogin.reset();
       switchScreen("screenHome");
-      document.getElementById("inputLoginPin").value = "";
     } else {
-      alert(currentLang === "or" ? "ଭୁଲ୍ ପିନ୍! ଦୟାକରି ସଠିକ୍ ପିନ୍ ଦିଅନ୍ତୁ।" : "Invalid PIN! Please enter correct owner PIN.");
+      alert(currentLang === "or" ? "ଭୁଲ୍ ମୋବାଇଲ୍ ନମ୍ବର କିମ୍ବା ପିନ୍!" : "Invalid mobile number or PIN.");
     }
   });
 
-  document.getElementById("btnForgotPin").addEventListener("click", () => {
+  // Register submit
+  formRegister.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const phone = document.getElementById("regMobile").value.trim();
+    const tractorNo = document.getElementById("regTractorNo").value.trim();
+    const password = document.getElementById("regPassword").value.trim();
+
+    if (!name || !phone || !tractorNo || !password) {
+      alert(currentLang === "or" ? "ଦୟାକରି ସମସ୍ତ ତଥ୍ୟ ପୂରଣ କରନ୍ତୁ।" : "Please fill in all registration fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      alert(currentLang === "or" ? "ସଠିକ୍ ୧୦-ଅଙ୍କ ମୋବାଇଲ୍ ନମ୍ବର ଦିଅନ୍ତୁ।" : "Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (!/^\d{4,6}$/.test(password)) {
+      alert(currentLang === "or" ? "ପିନ୍ ୪ ରୁ ୬ ଅଙ୍କର ନମ୍ବର ହେବା ଆବଶ୍ୟକ।" : "PIN must be 4 to 6 digits.");
+      return;
+    }
+
+    const users = getUsers();
+    if (users.some(u => u.phone === phone)) {
+      alert(currentLang === "or" ? "ଏହି ମୋବାଇଲ୍ ନମ୍ବର ପୂର୍ବରୁ ପଞ୍ଜିକୃତ ଅଛି।" : "This mobile number is already registered. Please login.");
+      return;
+    }
+
+    const newUser = {
+      name,
+      phone,
+      tractorNo,
+      businessName: name + " Tractor Services",
+      password
+    };
+    users.push(newUser);
+    saveUsers(users);
+
     const owner = getOwner();
-    const phone = prompt(currentLang === "or" ? "ଆପଣଙ୍କର ପଞ୍ଜିକୃତ ମୋବାଇଲ୍ ନମ୍ବର ଦିଅନ୍ତୁ:" : "Enter your registered mobile number:");
-    if (phone === owner.phone) {
-      alert((currentLang === "or" ? "ଆପଣଙ୍କ ସୁରକ୍ଷା ପିନ୍ ହେଉଛି: " : "Your Owner PIN is: ") + owner.pin);
-    } else if (phone) {
-      alert(currentLang === "or" ? "ମୋବାଇଲ୍ ନମ୍ବର ମେଳ ଖାଉନାହିଁ।" : "Mobile number does not match registered owner profile.");
-    }
+    owner.name = newUser.name;
+    owner.phone = newUser.phone;
+    owner.tractorNo = newUser.tractorNo;
+    owner.businessName = newUser.businessName;
+    owner.pin = newUser.password;
+    saveOwner(owner);
+
+    applyTranslations();
+    formRegister.reset();
+    alert(currentLang === "or" ? "ପଞ୍ଜିକରଣ ସଫଳ ହେଲା!" : "Registration successful! Welcome to Smart Tractor Manager.");
+    switchScreen("screenHome");
   });
 
+  // Send OTP
+  document.getElementById("btnSendOtp").addEventListener("click", () => {
+    const phone = document.getElementById("forgotMobile").value.trim();
+    const users = getUsers();
+    const user = users.find(u => u.phone === phone);
+
+    if (!user) {
+      alert(currentLang === "or" ? "ଏହି ମୋବାଇଲ୍ ନମ୍ବର ପଞ୍ଜିକୃତ ନାହିଁ।" : "Mobile number not found. Please check or register.");
+      return;
+    }
+
+    pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+    pendingOtpPhone = phone;
+    otpDemoBanner.textContent = `Demo OTP sent to ${phone}: ${pendingOtp} (no SMS server connected in static mode)`;
+    otpDemoBanner.style.display = "block";
+    otpVerifyFields.style.display = "block";
+  });
+
+  // Verify OTP & Reset Password
+  formForgotOtp.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const enteredOtp = document.getElementById("forgotOtp").value.trim();
+    const newPassword = document.getElementById("forgotNewPassword").value.trim();
+
+    if (!pendingOtp || enteredOtp !== pendingOtp) {
+      alert(currentLang === "or" ? "ଭୁଲ୍ OTP! ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।" : "Invalid OTP! Please enter the correct 6-digit OTP.");
+      return;
+    }
+    if (!/^\d{4,6}$/.test(newPassword)) {
+      alert(currentLang === "or" ? "ନୂଆ ପିନ୍ ୪ ରୁ ୬ ଅଙ୍କର ନମ୍ବର ହେବା ଆବଶ୍ୟକ।" : "New PIN must be 4 to 6 digits.");
+      return;
+    }
+
+    const users = getUsers();
+    const idx = users.findIndex(u => u.phone === pendingOtpPhone);
+    if (idx !== -1) {
+      users[idx].password = newPassword;
+      saveUsers(users);
+      const owner = getOwner();
+      if (owner.phone === pendingOtpPhone) {
+        owner.pin = newPassword;
+        saveOwner(owner);
+      }
+    }
+
+    formForgotOtp.reset();
+    showAuthView("login");
+    alert(currentLang === "or" ? "ପିନ୍ ସଫଳତାର ସହ ବଦଳାଗଲା!" : "PIN reset successfully! You can now login.");
+  });
+
+  // Logout
   document.getElementById("btnLogout").addEventListener("click", () => {
+    showAuthView("login");
     switchScreen("screenLogin");
   });
 }
@@ -1953,27 +2113,11 @@ function openExpenseModal() {
   document.getElementById("modalExpense").style.display = "flex";
 }
 
-// Settings & Backup
+// Settings
 function setupSettingsAndBackup() {
-  const owner = getOwner();
-  document.getElementById("settingOwnerName").value = owner.name || "Lalit Kumar";
-  document.getElementById("settingOwnerPhone").value = owner.phone || "9876543210";
-  document.getElementById("settingTractorNo").value = owner.tractorNo || "OD-02-AT-5678";
-  document.getElementById("settingBusinessName").value = owner.businessName || "Lalit Agro Services";
-
-  document.getElementById("formOwnerProfile").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const o = getOwner();
-    o.name = document.getElementById("settingOwnerName").value;
-    o.phone = document.getElementById("settingOwnerPhone").value;
-    o.tractorNo = document.getElementById("settingTractorNo").value;
-    o.businessName = document.getElementById("settingBusinessName").value;
-    saveOwner(o);
-    applyTranslations();
-    alert(currentLang === 'or' ? "ପ୍ରୋଫାଇଲ୍ ସେଭ୍ ହୋଇଛି!" : "Profile updated successfully!");
-  });
-
-  document.getElementById("formChangePin").addEventListener("submit", (e) => {
+  const formChangePin = document.getElementById("formChangePin");
+  if (formChangePin) {
+    formChangePin.addEventListener("submit", (e) => {
     e.preventDefault();
     const oldPin = document.getElementById("inputOldPin").value;
     const newPin = document.getElementById("inputNewPin").value;
@@ -1992,59 +2136,8 @@ function setupSettingsAndBackup() {
     saveOwner(o);
     e.target.reset();
     alert(currentLang === 'or' ? "ସୁରକ୍ଷା ପିନ୍ ସଫଳତାର ସହ ବଦଳାଗଲା!" : "Security PIN updated successfully!");
-  });
-
-  // Export JSON Backup
-  document.getElementById("btnExportBackup").addEventListener("click", () => {
-    const backupData = {
-      owner: getOwner(),
-      customers: getCustomers(),
-      jobs: getJobs(),
-      payments: getPayments(),
-      expenses: getExpenses(),
-      exportedAt: new Date().toISOString()
-    };
-
-    const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `SmartTractorManager_Backup_${new Date().toISOString().slice(0,10)}.json`;
-    link.click();
-  });
-
-  // Restore JSON Backup
-  document.getElementById("inputRestoreBackup").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      try {
-        const data = JSON.parse(event.target.result);
-        if (data.customers && data.jobs) {
-          if (confirm(currentLang === 'or' ? "ଏହା ଆପଣଙ୍କ ପୁରୁଣା ତଥ୍ୟକୁ ରିଷ୍ଟୋର କରିବ। ଆଗକୁ ବଢିବାକୁ ଚାହାନ୍ତି କି?" : "This will restore records from the backup file. Proceed?")) {
-            if (data.owner) saveOwner(data.owner);
-            if (data.customers) saveCustomers(data.customers);
-            if (data.jobs) saveJobs(data.jobs);
-            if (data.payments) savePayments(data.payments);
-            if (data.expenses) saveExpenses(data.expenses);
-
-            applyTranslations();
-            renderDashboard();
-            renderCustomers();
-            renderPayments();
-            renderWorkRegister();
-            alert(currentLang === 'or' ? "ବ୍ୟାକଅପ୍ ସଫଳତାର ସହ ରିଷ୍ଟୋର ହେଲା!" : "Backup restored successfully!");
-          }
-        } else {
-          alert("Invalid backup file format.");
-        }
-      } catch (err) {
-        alert("Failed to parse backup file.");
-      }
-    };
-    reader.readAsText(file);
-  });
+    });
+  }
 }
 
 // Modal closing helpers
